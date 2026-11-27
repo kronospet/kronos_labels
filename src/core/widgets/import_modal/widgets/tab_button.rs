@@ -10,9 +10,9 @@ pub fn tab_button<'a>(
     is_left: bool,
 ) -> impl Widget<Message> + 'a {
     let text_color = if is_active {
-        color!(0x0f172a)
+        color!(0x0d1716)
     } else {
-        color!(0x64748b)
+        color!(0x5f6b6b)
     };
 
     let font_weight = if is_active {
@@ -45,13 +45,13 @@ pub fn tab_button<'a>(
             color!(0xffffff)
         } else {
             match status {
-                button::Status::Hovered => color!(0xf1f5f9),
+                button::Status::Hovered => color!(0xeef3f2),
                 _ => Color::TRANSPARENT,
             }
         };
 
         let border = if is_active {
-            border_radius.color(color!(0xd0d7d5)).width(1.0)
+            border_radius.color(color!(0xcad5d2)).width(1.0)
         } else {
             border_radius
         };

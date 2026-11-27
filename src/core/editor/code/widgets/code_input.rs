@@ -34,6 +34,6 @@ pub fn code_input(state: &State) -> impl Widget<Message> + '_ {
             border: Border::default(),
             placeholder: color!(0x7a7c74),
             value: color!(0xfffff8),
-            selection: color!(0x494d3e),
+            selection: color!(0x485236),
         })
 }

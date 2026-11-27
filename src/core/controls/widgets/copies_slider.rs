@@ -31,13 +31,13 @@ pub fn copies_slider(state: &State) -> impl Widget<Message> {
         .height(20.0)
         .style(move |_theme, status| {
             let (active_color, handle_bg) = match status {
-                slider::Status::Hovered => (color!(0x06967f), color!(0xf0fdfa)),
-                slider::Status::Dragged => (color!(0x057a67), color!(0xe6f4f1)),
-                slider::Status::Active => (color!(0x07bc9f), color!(0xffffff)),
+                slider::Status::Hovered => (color!(0x046659), color!(0xf0f7f5)),
+                slider::Status::Dragged => (color!(0x035247), color!(0xe2f0ec)),
+                slider::Status::Active => (color!(0x007b67), color!(0xffffff)),
             };
             slider::Style {
                 rail: Rail {
-                    backgrounds: (active_color.into(), color!(0xdbe7e5).into()),
+                    backgrounds: (active_color.into(), color!(0xd3e2df).into()),
                     width: 6.0,
                     border: border::rounded(3.0),
                 },
@@ -58,7 +58,7 @@ pub fn copies_slider(state: &State) -> impl Widget<Message> {
         .align_x(alignment::Horizontal::Center)
         .style(|_theme| {
             container::Style::default()
-                .background(color!(0x07bc9f))
+                .background(color!(0x007b67))
                 .border(border::rounded(6))
         });
 
@@ -70,9 +70,9 @@ pub fn copies_slider(state: &State) -> impl Widget<Message> {
         ],
         space().height(Length::Fixed(6.0)),
         row![
-            icons::copy().size(20).color(color!(0x07bc9f)),
+            icons::copy().size(20).color(color!(0x007b67)),
             space().width(Length::Fixed(6.0)),
-            text("CÓPIAS").size(13).color(color!(0x64748b)),
+            text("CÓPIAS").size(13).color(color!(0x5f6b6b)),
         ]
         .align_y(alignment::Vertical::Center),
     ]

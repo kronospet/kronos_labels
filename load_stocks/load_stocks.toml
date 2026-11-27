@@ -1,0 +1,13 @@
+[oracle]
+user = "KRONOS"
+password = "LARANJA"
+host = "172.20.92.10"
+port = 1521
+sid = "DEBX"
+
+[sqlite]
+db_dir = 'C:\Kronos_TI\Apps\kronos_labels\kronos_labels.db'
+dataset_name = "locais de estoque"
+
+[service]
+interval = 3600

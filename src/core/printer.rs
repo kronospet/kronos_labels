@@ -526,7 +526,7 @@ fn send_raw_to_windows_printer(printer_name: &str, data: &[u8]) -> Result<(), St
         ));
     }
 
-    let mut doc_name_w: Vec<u16> = "Priqi ZPL Print Job".encode_utf16().chain(Some(0)).collect();
+    let mut doc_name_w: Vec<u16> = "KronosPet ZPL Print Job".encode_utf16().chain(Some(0)).collect();
     let mut datatype_w: Vec<u16> = "RAW".encode_utf16().chain(Some(0)).collect();
     let doc_info = DOC_INFO_1W {
         p_doc_name: doc_name_w.as_mut_ptr(),

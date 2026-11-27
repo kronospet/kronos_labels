@@ -56,7 +56,7 @@ impl Db {
             .get(0);
 
         if user_version < 1 {
-            // Migração idempotente para bancos priqi.db existentes
+            // Migração idempotente para bancos kronos_labels.db existentes
             for stmt in [
                 "ALTER TABLE templates ADD COLUMN width_mm REAL NOT NULL DEFAULT 100.0",
                 "ALTER TABLE templates ADD COLUMN height_mm REAL NOT NULL DEFAULT 150.0",
@@ -292,7 +292,7 @@ fn csv_strings_to_table(headers_csv: &str, rows_csv: &str) -> Result<TableData, 
 }
 
 fn get_database_path() -> PathBuf {
-    PathBuf::from("priqi.db")
+    PathBuf::from("kronos_labels.db")
 }
 
 #[cfg(test)]

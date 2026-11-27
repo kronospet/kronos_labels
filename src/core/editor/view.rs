@@ -24,13 +24,13 @@ fn editor(state: &State) -> impl Widget<Message> {
     container(
         column![
             row![
-                code().size(24).color(color!(0x07bc9f)),
+                code().size(24).color(color!(0x007b67)),
                 space().width(Length::Fixed(5.0)),
-                text("EDITOR").size(14).color(color!(0x64748b)),
+                text("EDITOR").size(14).color(color!(0x5f6b6b)),
             ]
             .align_y(alignment::Vertical::Center),
             rule::horizontal(1).style(|_theme| rule::Style {
-                color: color!(0xeaeaea),
+                color: color!(0xe3e8e7),
                 radius: 0.0.into(),
                 fill_mode: rule::FillMode::Full,
                 snap: true,
@@ -47,6 +47,6 @@ fn editor(state: &State) -> impl Widget<Message> {
         .style(|_theme| {
             container::Style::default()
                 .background(color!(0xfefefe))
-                .border(border::rounded(10).color(color!(0xd8dfdd)).width(1.0))
+                .border(border::rounded(10).color(color!(0xd2dcd9)).width(1.0))
         })
 }

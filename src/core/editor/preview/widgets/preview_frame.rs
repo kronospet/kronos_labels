@@ -41,7 +41,7 @@ pub fn preview_frame(state: &State) -> Element<'_, Message> {
     let left_controls: Element<'_, Message> = if let Some(idx) = maximized_idx {
         let back_btn = button(
             row![
-                icons::arrow_left().size(14).color(color!(0x07bc9f)),
+                icons::arrow_left().size(14).color(color!(0x007b67)),
                 space().width(Length::Fixed(6.0)),
                 text("Voltar aos cards")
                     .size(12)
@@ -49,7 +49,7 @@ pub fn preview_frame(state: &State) -> Element<'_, Message> {
                         weight: font::Weight::Semibold,
                         ..Default::default()
                     })
-                    .color(color!(0x07bc9f)),
+                    .color(color!(0x007b67)),
             ]
             .align_y(alignment::Vertical::Center),
         )
@@ -57,13 +57,13 @@ pub fn preview_frame(state: &State) -> Element<'_, Message> {
         .on_press(Message::UnmaximizeCard)
         .style(|_theme, status| {
             let bg = match status {
-                button::Status::Hovered => color!(0xdcf2ee),
-                _ => color!(0xe8f6f3),
+                button::Status::Hovered => color!(0xd5eae4),
+                _ => color!(0xe6f2ef),
             };
             button::Style {
                 background: Some(bg.into()),
-                text_color: color!(0x07bc9f),
-                border: border::rounded(6).color(color!(0xb6e3db)).width(1.0),
+                text_color: color!(0x007b67),
+                border: border::rounded(6).color(color!(0xaad4cb)).width(1.0),
                 ..Default::default()
             }
         });
@@ -88,7 +88,7 @@ pub fn preview_frame(state: &State) -> Element<'_, Message> {
                     weight: font::Weight::Bold,
                     ..Default::default()
                 })
-                .color(color!(0x334155)),
+                .color(color!(0x2f3a3a)),
             space().width(Length::Fixed(6.0)),
             next_btn,
         ]
@@ -103,18 +103,18 @@ pub fn preview_frame(state: &State) -> Element<'_, Message> {
                         weight: font::Weight::Bold,
                         ..Default::default()
                     })
-                    .color(color!(0x065f46)),
+                    .color(color!(0x035247)),
             )
             .padding([3, 8])
             .style(|_theme| {
                 container::Style::default()
-                    .background(color!(0xd1fae5))
-                    .border(border::rounded(10).color(color!(0xa7f3d0)).width(1.0))
+                    .background(color!(0xd9efe9))
+                    .border(border::rounded(10).color(color!(0xa5d8cb)).width(1.0))
             }),
             space().width(Length::Fixed(8.0)),
             text("Clique em qualquer card abaixo para maximizar a visualização")
                 .size(12)
-                .color(color!(0x64748b)),
+                .color(color!(0x5f6b6b)),
         ]
         .align_y(alignment::Vertical::Center)
         .boxed()
@@ -126,16 +126,16 @@ pub fn preview_frame(state: &State) -> Element<'_, Message> {
                     weight: font::Weight::Semibold,
                     ..Default::default()
                 })
-                .color(color!(0x334155)),
+                .color(color!(0x2f3a3a)),
             space().width(Length::Fixed(8.0)),
-            text(&first.subtitle).size(12).color(color!(0x64748b)),
+            text(&first.subtitle).size(12).color(color!(0x5f6b6b)),
         ]
         .align_y(alignment::Vertical::Center)
         .boxed()
     } else {
         text("Pré-visualização ZPL")
             .size(12)
-            .color(color!(0x64748b))
+            .color(color!(0x5f6b6b))
             .boxed()
     };
 
@@ -155,16 +155,16 @@ pub fn preview_frame(state: &State) -> Element<'_, Message> {
         .padding([4, 6])
         .style(|theme, status| {
             let border_color = match status {
-                text_input::Status::Focused { .. } => color!(0x07bc9f),
-                text_input::Status::Hovered => color!(0x94a3b8),
-                _ => color!(0xe2e8f0),
+                text_input::Status::Focused { .. } => color!(0x007b67),
+                text_input::Status::Hovered => color!(0x8fa09f),
+                _ => color!(0xdfe6e5),
             };
             let mut style = text_input::default(theme, status);
-            style.background = color!(0xf8fafc).into();
+            style.background = color!(0xf6f9f8).into();
             style.border = border::rounded(6).color(border_color).width(1.0);
-            style.placeholder = color!(0x94a3b8);
-            style.value = color!(0x1e293b);
-            style.selection = color!(0xb6e3db);
+            style.placeholder = color!(0x8fa09f);
+            style.value = color!(0x1b2625);
+            style.selection = color!(0xaad4cb);
             style
         });
 
@@ -175,16 +175,16 @@ pub fn preview_frame(state: &State) -> Element<'_, Message> {
         .padding([4, 6])
         .style(|theme, status| {
             let border_color = match status {
-                text_input::Status::Focused { .. } => color!(0x07bc9f),
-                text_input::Status::Hovered => color!(0x94a3b8),
-                _ => color!(0xe2e8f0),
+                text_input::Status::Focused { .. } => color!(0x007b67),
+                text_input::Status::Hovered => color!(0x8fa09f),
+                _ => color!(0xdfe6e5),
             };
             let mut style = text_input::default(theme, status);
-            style.background = color!(0xf8fafc).into();
+            style.background = color!(0xf6f9f8).into();
             style.border = border::rounded(6).color(border_color).width(1.0);
-            style.placeholder = color!(0x94a3b8);
-            style.value = color!(0x1e293b);
-            style.selection = color!(0xb6e3db);
+            style.placeholder = color!(0x8fa09f);
+            style.value = color!(0x1b2625);
+            style.selection = color!(0xaad4cb);
             style
         });
 
@@ -199,38 +199,38 @@ pub fn preview_frame(state: &State) -> Element<'_, Message> {
     .padding([4, 8])
     .style(|theme, status| {
         let mut style = pick_list::default(theme, status);
-        style.background = color!(0xf8fafc).into();
+        style.background = color!(0xf6f9f8).into();
         let border_color = match status {
-            pick_list::Status::Hovered | pick_list::Status::Opened { .. } => color!(0x07bc9f),
-            _ => color!(0xe2e8f0),
+            pick_list::Status::Hovered | pick_list::Status::Opened { .. } => color!(0x007b67),
+            _ => color!(0xdfe6e5),
         };
         style.border = border::rounded(6).color(border_color).width(1.0);
-        style.text_color = color!(0x334155);
-        style.handle_color = color!(0x07bc9f);
+        style.text_color = color!(0x2f3a3a);
+        style.handle_color = color!(0x007b67);
         style
     })
     .menu_style(|theme| {
         let mut style = menu::default(theme);
         style.background = color!(0xffffff).into();
-        style.border = border::rounded(6).color(color!(0xe2e8f0)).width(1.0);
-        style.text_color = color!(0x1e293b);
-        style.selected_background = color!(0x07bc9f).into();
+        style.border = border::rounded(6).color(color!(0xdfe6e5)).width(1.0);
+        style.text_color = color!(0x1b2625);
+        style.selected_background = color!(0x007b67).into();
         style.selected_text_color = color!(0xffffff);
         style
     });
 
     let mut right_controls = row![
-        text("L").size(11).color(color!(0x64748b)),
+        text("L").size(11).color(color!(0x5f6b6b)),
         space().width(Length::Fixed(4.0)),
         width_input,
         space().width(Length::Fixed(4.0)),
-        text("×").size(11).color(color!(0x64748b)),
+        text("×").size(11).color(color!(0x5f6b6b)),
         space().width(Length::Fixed(4.0)),
-        text("A").size(11).color(color!(0x64748b)),
+        text("A").size(11).color(color!(0x5f6b6b)),
         space().width(Length::Fixed(4.0)),
         height_input,
         space().width(Length::Fixed(4.0)),
-        text("mm").size(11).color(color!(0x64748b)),
+        text("mm").size(11).color(color!(0x5f6b6b)),
         space().width(Length::Fixed(8.0)),
         dpi_picker,
         space().width(Length::Fixed(10.0)),
@@ -243,13 +243,13 @@ pub fn preview_frame(state: &State) -> Element<'_, Message> {
                     weight: font::Weight::Bold,
                     ..Default::default()
                 })
-                .color(color!(0x475569)),
+                .color(color!(0x434f4f)),
         )
         .padding([4, 8])
         .style(|_theme| {
             container::Style::default()
-                .background(color!(0xf1f5f9))
-                .border(border::rounded(6).color(color!(0xe2e8f0)).width(1.0))
+                .background(color!(0xeef3f2))
+                .border(border::rounded(6).color(color!(0xdfe6e5)).width(1.0))
         }),
         space().width(Length::Fixed(4.0)),
         rotate_right_btn,
@@ -293,7 +293,7 @@ pub fn preview_frame(state: &State) -> Element<'_, Message> {
         container(
             text(empty_msg)
                 .size(14)
-                .color(color!(0x64748b)),
+                .color(color!(0x5f6b6b)),
         )
         .center(Length::Fill)
         .boxed()
@@ -303,7 +303,7 @@ pub fn preview_frame(state: &State) -> Element<'_, Message> {
         column![
             toolbar,
             rule::horizontal(1).style(|_theme| rule::Style {
-                color: color!(0xe2e8f0),
+                color: color!(0xdfe6e5),
                 radius: 0.0.into(),
                 fill_mode: rule::FillMode::Full,
                 snap: true,
@@ -319,8 +319,8 @@ pub fn preview_frame(state: &State) -> Element<'_, Message> {
     .height(Length::Fill)
     .style(|_theme| {
         container::Style::default()
-            .background(color!(0xf1f5f9))
-            .border(border::rounded(8).color(color!(0xe2e8f0)).width(1.0))
+            .background(color!(0xeef3f2))
+            .border(border::rounded(8).color(color!(0xdfe6e5)).width(1.0))
     })
     .boxed()
 }
@@ -379,13 +379,13 @@ fn render_card_item<'a>(
                     weight: font::Weight::Bold,
                     ..Default::default()
                 })
-                .color(color!(0x07bc9f)),
+                .color(color!(0x007b67)),
         )
         .padding([2, 6])
         .style(|_theme| {
             container::Style::default()
-                .background(color!(0xe8f6f3))
-                .border(border::rounded(6).color(color!(0xb6e3db)).width(1.0))
+                .background(color!(0xe6f2ef))
+                .border(border::rounded(6).color(color!(0xaad4cb)).width(1.0))
         }),
         space().width(Length::Fixed(8.0)),
         column![
@@ -395,22 +395,22 @@ fn render_card_item<'a>(
                     weight: font::Weight::Bold,
                     ..Default::default()
                 })
-                .color(color!(0x1e293b))
+                .color(color!(0x1b2625))
                 .wrapping(text::Wrapping::None)
                 .ellipsis(text::Ellipsis::End),
             text(&card.subtitle)
                 .size(11)
-                .color(color!(0x64748b))
+                .color(color!(0x5f6b6b))
                 .wrapping(text::Wrapping::None)
                 .ellipsis(text::Ellipsis::End),
         ]
         .width(Length::Fill),
-        container(icons::maximize_2().size(14).color(color!(0x07bc9f)))
+        container(icons::maximize_2().size(14).color(color!(0x007b67)))
             .padding(4)
             .style(|_theme| {
                 container::Style::default()
-                    .background(color!(0xf8fafc))
-                    .border(border::rounded(6).color(color!(0xe2e8f0)).width(1.0))
+                    .background(color!(0xf6f9f8))
+                    .border(border::rounded(6).color(color!(0xdfe6e5)).width(1.0))
             }),
     ]
     .width(Length::Fill)
@@ -433,8 +433,8 @@ fn render_card_item<'a>(
         .align_y(alignment::Vertical::Center)
         .style(|_theme| {
             container::Style::default()
-                .background(color!(0xf8fafc))
-                .border(border::rounded(6).color(color!(0xe2e8f0)).width(1.0))
+                .background(color!(0xf6f9f8))
+                .border(border::rounded(6).color(color!(0xdfe6e5)).width(1.0))
         })
         .boxed()
     } else if let Some(err) = &card.error {
@@ -474,7 +474,7 @@ fn render_card_item<'a>(
     .style(|_theme| {
         container::Style::default()
             .background(color!(0xffffff))
-            .border(border::rounded(10).color(color!(0xcbd5e1)).width(1.0))
+            .border(border::rounded(10).color(color!(0xc5d0cf)).width(1.0))
     });
 
     mouse_area(card_box)
@@ -501,7 +501,7 @@ fn render_single_card_maximized<'a>(
         .style(|_theme| {
             container::Style::default()
                 .background(color!(0xffffff))
-                .border(border::rounded(8).color(color!(0xcbd5e1)).width(1.0))
+                .border(border::rounded(8).color(color!(0xc5d0cf)).width(1.0))
         });
 
         let mut content_col = column![space().height(Length::Fixed(16.0))]
@@ -518,13 +518,13 @@ fn render_single_card_maximized<'a>(
                                 weight: font::Weight::Bold,
                                 ..Default::default()
                             })
-                            .color(color!(0x0f172a))
+                            .color(color!(0x0d1716))
                             .wrapping(text::Wrapping::None)
                             .ellipsis(text::Ellipsis::End),
                         space().width(Length::Fixed(8.0)),
                         text(&card.subtitle)
                             .size(12)
-                            .color(color!(0x475569))
+                            .color(color!(0x434f4f))
                             .wrapping(text::Wrapping::None)
                             .ellipsis(text::Ellipsis::End),
                     ]
@@ -534,7 +534,7 @@ fn render_single_card_maximized<'a>(
                 .style(|_theme| {
                     container::Style::default()
                         .background(color!(0xffffff))
-                        .border(border::rounded(8).color(color!(0xe2e8f0)).width(1.0))
+                        .border(border::rounded(8).color(color!(0xdfe6e5)).width(1.0))
                 })
                 .boxed(),
             );
@@ -561,7 +561,7 @@ fn render_single_card_maximized<'a>(
                     .size(15)
                     .color(color!(0xef4444)),
                 space().height(Length::Fixed(6.0)),
-                text(err).size(12).color(color!(0x64748b)),
+                text(err).size(12).color(color!(0x5f6b6b)),
             ]
             .align_x(alignment::Horizontal::Center),
         )
@@ -576,7 +576,7 @@ fn render_single_card_maximized<'a>(
         container(
             text("Digite comandos ZPL válidos para pré-visualizar a etiqueta.")
                 .size(14)
-                .color(color!(0x64748b)),
+                .color(color!(0x5f6b6b)),
         )
         .center(Length::Fill)
         .boxed()
@@ -589,9 +589,9 @@ fn icon_action_button<'a>(
 ) -> Element<'a, Message> {
     let enabled = on_press.is_some();
     let icon_color = if enabled {
-        color!(0x334155)
+        color!(0x2f3a3a)
     } else {
-        color!(0xcbd5e1)
+        color!(0xc5d0cf)
     };
 
     button(
@@ -603,13 +603,13 @@ fn icon_action_button<'a>(
     .on_press_maybe(on_press)
     .style(move |_theme, status| {
         let bg = match status {
-            button::Status::Hovered if enabled => color!(0xe8f6f3),
-            button::Status::Pressed if enabled => color!(0xdcf2ee),
-            _ => color!(0xf8fafc),
+            button::Status::Hovered if enabled => color!(0xe6f2ef),
+            button::Status::Pressed if enabled => color!(0xd5eae4),
+            _ => color!(0xf6f9f8),
         };
         let border_col = match status {
-            button::Status::Hovered if enabled => color!(0x07bc9f),
-            _ => color!(0xe2e8f0),
+            button::Status::Hovered if enabled => color!(0x007b67),
+            _ => color!(0xdfe6e5),
         };
         button::Style {
             background: Some(bg.into()),

@@ -11,7 +11,7 @@ use crate::core::icons;
 pub fn dataset_table<'a>(state: &'a State) -> impl Widget<Message> + 'a {
     let search_bar = container(
         row![
-            icons::search().size(15).color(color!(0x64748b)),
+            icons::search().size(15).color(color!(0x5f6b6b)),
             space().width(Length::Fixed(8.0)),
             text_input(state.search_placeholder(), &state.search_query)
                 .on_input(Message::SearchChanged)
@@ -20,16 +20,16 @@ pub fn dataset_table<'a>(state: &'a State) -> impl Widget<Message> + 'a {
                 .style(|_theme, _status| text_input::Style {
                     background: color!(0x000000, 0.0).into(),
                     border: border::rounded(0),
-                    placeholder: color!(0x94a3b8),
-                    value: color!(0x1e293b),
-                    selection: color!(0x07bc9f, 0.2),
+                    placeholder: color!(0x8fa09f),
+                    value: color!(0x1b2625),
+                    selection: color!(0x007b67, 0.2),
                 }),
         ]
         .align_y(alignment::Vertical::Center),
     )
     .width(Length::Fill)
     .padding([8, 12])
-    .style(|_theme| container::Style::default().background(color!(0xf8fafc)));
+    .style(|_theme| container::Style::default().background(color!(0xf6f9f8)));
 
     let table_content: Element<'a, Message> = if let Some(table) = state.current_table() {
         let col_count = table.headers.len();
@@ -43,11 +43,11 @@ pub fn dataset_table<'a>(state: &'a State) -> impl Widget<Message> + 'a {
         // 1. Headers Row (strictly fixed to 36px)
         let (all_selected, some_selected) = state.selection_flags();
         let select_all_icon = if all_selected {
-            icons::check_square().size(15).color(color!(0x07bc9f))
+            icons::check_square().size(15).color(color!(0x007b67))
         } else if some_selected {
-            icons::check_square_2().size(15).color(color!(0x07bc9f))
+            icons::check_square_2().size(15).color(color!(0x007b67))
         } else {
-            icons::square().size(15).color(color!(0x94a3b8))
+            icons::square().size(15).color(color!(0x8fa09f))
         };
 
         let select_all_btn = button(
@@ -70,7 +70,7 @@ pub fn dataset_table<'a>(state: &'a State) -> impl Widget<Message> + 'a {
             container(space())
                 .width(Length::Fixed(1.0))
                 .height(Length::Fixed(36.0))
-                .style(|_theme| container::Style::default().background(color!(0xcbd5e1)))
+                .style(|_theme| container::Style::default().background(color!(0xc5d0cf)))
                 .boxed()
         ]
         .width(Length::Fixed(total_width))
@@ -82,7 +82,7 @@ pub fn dataset_table<'a>(state: &'a State) -> impl Widget<Message> + 'a {
                 let v_sep = container(space())
                     .width(Length::Fixed(1.0))
                     .height(Length::Fixed(36.0))
-                    .style(|_theme| container::Style::default().background(color!(0xcbd5e1)));
+                    .style(|_theme| container::Style::default().background(color!(0xc5d0cf)));
                 header_row = header_row.push(v_sep.boxed());
             }
 
@@ -101,10 +101,10 @@ pub fn dataset_table<'a>(state: &'a State) -> impl Widget<Message> + 'a {
                             .width(Length::Fill)
                             .style(|_theme, _status| text_input::Style {
                                 background: color!(0xffffff).into(),
-                                border: border::rounded(4).color(color!(0x07bc9f)).width(1.5),
-                                placeholder: color!(0x94a3b8),
-                                value: color!(0x0f172a),
-                                selection: color!(0x07bc9f, 0.2),
+                                border: border::rounded(4).color(color!(0x007b67)).width(1.5),
+                                placeholder: color!(0x8fa09f),
+                                value: color!(0x0d1716),
+                                selection: color!(0x007b67, 0.2),
                             }),
                         space().width(Length::Fixed(2.0)),
                         button(icons::x().size(11).color(color!(0xef4444)))
@@ -138,9 +138,9 @@ pub fn dataset_table<'a>(state: &'a State) -> impl Widget<Message> + 'a {
                         weight: font::Weight::Bold,
                         ..Default::default()
                     })
-                    .color(color!(0x475569));
+                    .color(color!(0x434f4f));
 
-                let delete_col_btn = button(icons::x().size(11).color(color!(0x94a3b8)))
+                let delete_col_btn = button(icons::x().size(11).color(color!(0x8fa09f)))
                     .padding(2)
                     .on_press(Message::DeleteColumn(col_idx))
                     .style(|_theme, status| {
@@ -184,7 +184,7 @@ pub fn dataset_table<'a>(state: &'a State) -> impl Widget<Message> + 'a {
             .width(Length::Fixed(total_width))
             .height(Length::Fixed(36.0))
             .style(|_theme| {
-                container::Style::default().background(color!(0xf8fafc))
+                container::Style::default().background(color!(0xf6f9f8))
             });
 
         // 2. Data Rows (strictly fixed to 40px each)
@@ -221,9 +221,9 @@ pub fn dataset_table<'a>(state: &'a State) -> impl Widget<Message> + 'a {
             let is_selected = state.is_row_selected(row_idx);
 
             let row_check_icon = if is_selected {
-                icons::check_square().size(15).color(color!(0x07bc9f))
+                icons::check_square().size(15).color(color!(0x007b67))
             } else {
-                icons::square().size(15).color(color!(0xcbd5e1))
+                icons::square().size(15).color(color!(0xc5d0cf))
             };
 
             let row_check_btn = button(
@@ -246,7 +246,7 @@ pub fn dataset_table<'a>(state: &'a State) -> impl Widget<Message> + 'a {
                 container(space())
                     .width(Length::Fixed(1.0))
                     .height(Length::Fixed(40.0))
-                    .style(|_theme| container::Style::default().background(color!(0xe2e8f0)))
+                    .style(|_theme| container::Style::default().background(color!(0xdfe6e5)))
                     .boxed()
             ]
             .width(Length::Fixed(total_width))
@@ -258,7 +258,7 @@ pub fn dataset_table<'a>(state: &'a State) -> impl Widget<Message> + 'a {
                     let v_sep = container(space())
                         .width(Length::Fixed(1.0))
                         .height(Length::Fixed(40.0))
-                        .style(|_theme| container::Style::default().background(color!(0xe2e8f0)));
+                        .style(|_theme| container::Style::default().background(color!(0xdfe6e5)));
                     row_widget = row_widget.push(v_sep.boxed());
                 }
 
@@ -280,10 +280,10 @@ pub fn dataset_table<'a>(state: &'a State) -> impl Widget<Message> + 'a {
                                 .width(Length::Fill)
                                 .style(|_theme, _status| text_input::Style {
                                     background: color!(0xffffff).into(),
-                                    border: border::rounded(4).color(color!(0x07bc9f)).width(1.5),
-                                    placeholder: color!(0x94a3b8),
-                                    value: color!(0x0f172a),
-                                    selection: color!(0x07bc9f, 0.2),
+                                    border: border::rounded(4).color(color!(0x007b67)).width(1.5),
+                                    placeholder: color!(0x8fa09f),
+                                    value: color!(0x0d1716),
+                                    selection: color!(0x007b67, 0.2),
                                 }),
                             space().width(Length::Fixed(2.0)),
                             button(icons::x().size(11).color(color!(0xef4444)))
@@ -310,11 +310,11 @@ pub fn dataset_table<'a>(state: &'a State) -> impl Widget<Message> + 'a {
                     .boxed()
                 } else {
                     let text_color = if is_selected {
-                        color!(0x064e43)
+                        color!(0x03443b)
                     } else if col_idx == 0 {
-                        color!(0x1e293b)
+                        color!(0x1b2625)
                     } else {
-                        color!(0x64748b)
+                        color!(0x5f6b6b)
                     };
 
                     let font_weight = if is_selected || col_idx == 0 {
@@ -354,7 +354,7 @@ pub fn dataset_table<'a>(state: &'a State) -> impl Widget<Message> + 'a {
             }
 
             let row_bg = if is_selected {
-                color!(0x07bc9f, 0.12)
+                color!(0x007b67, 0.12)
             } else {
                 color!(0xffffff)
             };
@@ -369,7 +369,7 @@ pub fn dataset_table<'a>(state: &'a State) -> impl Widget<Message> + 'a {
             let row_divider = container(space())
                 .width(Length::Fixed(total_width))
                 .height(Length::Fixed(1.0))
-                .style(|_theme| container::Style::default().background(color!(0xe2e8f0)));
+                .style(|_theme| container::Style::default().background(color!(0xdfe6e5)));
 
             rows_column = rows_column
                 .push(row_container.boxed())
@@ -387,7 +387,7 @@ pub fn dataset_table<'a>(state: &'a State) -> impl Widget<Message> + 'a {
         let header_divider = container(space())
             .width(Length::Fixed(total_width))
             .height(Length::Fixed(1.0))
-            .style(|_theme| container::Style::default().background(color!(0xcbd5e1)));
+            .style(|_theme| container::Style::default().background(color!(0xc5d0cf)));
 
         // Table grid: pinned header (36px) + divider (1px) + vertical scrollable rows,
         // wrapped in horizontal scrollable so headers and rows scroll horizontally together.
@@ -432,7 +432,7 @@ pub fn dataset_table<'a>(state: &'a State) -> impl Widget<Message> + 'a {
         container(
             text(empty_label)
                 .size(13)
-                .color(color!(0x94a3b8)),
+                .color(color!(0x8fa09f)),
         )
         .center(Length::Fill)
         .boxed()
@@ -451,10 +451,10 @@ pub fn dataset_table<'a>(state: &'a State) -> impl Widget<Message> + 'a {
     .on_press_maybe(has_dataset.then_some(Message::AddColumn))
     .style(|_theme, status| {
         let (bg, text_color) = match status {
-            button::Status::Hovered => (Some(color!(0xe2e8f0).into()), color!(0x07bc9f)),
-            button::Status::Pressed => (Some(color!(0xcbd5e1).into()), color!(0x059669)),
-            button::Status::Disabled => (Some(color!(0xf8fafc).into()), color!(0xcbd5e1)),
-            _ => (Some(color!(0xf8fafc).into()), color!(0x64748b)),
+            button::Status::Hovered => (Some(color!(0xdfe6e5).into()), color!(0x007b67)),
+            button::Status::Pressed => (Some(color!(0xc5d0cf).into()), color!(0x046659)),
+            button::Status::Disabled => (Some(color!(0xf6f9f8).into()), color!(0xc5d0cf)),
+            _ => (Some(color!(0xf6f9f8).into()), color!(0x5f6b6b)),
         };
         button::Style {
             background: bg,
@@ -479,10 +479,10 @@ pub fn dataset_table<'a>(state: &'a State) -> impl Widget<Message> + 'a {
     .on_press_maybe(has_dataset.then_some(Message::AddRow))
     .style(|_theme, status| {
         let (bg, text_color) = match status {
-            button::Status::Hovered => (Some(color!(0xe2e8f0).into()), color!(0x07bc9f)),
-            button::Status::Pressed => (Some(color!(0xcbd5e1).into()), color!(0x059669)),
-            button::Status::Disabled => (Some(color!(0xf8fafc).into()), color!(0xcbd5e1)),
-            _ => (Some(color!(0xf8fafc).into()), color!(0x64748b)),
+            button::Status::Hovered => (Some(color!(0xdfe6e5).into()), color!(0x007b67)),
+            button::Status::Pressed => (Some(color!(0xc5d0cf).into()), color!(0x046659)),
+            button::Status::Disabled => (Some(color!(0xf6f9f8).into()), color!(0xc5d0cf)),
+            _ => (Some(color!(0xf6f9f8).into()), color!(0x5f6b6b)),
         };
         button::Style {
             background: bg,
@@ -505,7 +505,7 @@ pub fn dataset_table<'a>(state: &'a State) -> impl Widget<Message> + 'a {
                 .width(Length::Fill)
                 .height(Length::Fill),
             rule::horizontal(1).style(|_theme| rule::Style {
-                color: color!(0xe2e8f0),
+                color: color!(0xdfe6e5),
                 radius: 0.0.into(),
                 fill_mode: rule::FillMode::Full,
                 snap: true,
@@ -515,7 +515,7 @@ pub fn dataset_table<'a>(state: &'a State) -> impl Widget<Message> + 'a {
         .width(Length::Fill)
         .height(Length::Fill),
         rule::vertical(1).style(|_theme| rule::Style {
-            color: color!(0xe2e8f0),
+            color: color!(0xdfe6e5),
             radius: 0.0.into(),
             fill_mode: rule::FillMode::Full,
             snap: true,
@@ -529,7 +529,7 @@ pub fn dataset_table<'a>(state: &'a State) -> impl Widget<Message> + 'a {
         column![
             search_bar,
             rule::horizontal(1).style(|_theme| rule::Style {
-                color: color!(0xe2e8f0),
+                color: color!(0xdfe6e5),
                 radius: 0.0.into(),
                 fill_mode: rule::FillMode::Full,
                 snap: true,
@@ -544,7 +544,7 @@ pub fn dataset_table<'a>(state: &'a State) -> impl Widget<Message> + 'a {
     .style(|_theme| {
         container::Style::default()
             .background(color!(0xffffff))
-            .border(border::rounded(8).color(color!(0xe2e8f0)).width(1.0))
+            .border(border::rounded(8).color(color!(0xdfe6e5)).width(1.0))
     });
 
     let mut outer_col = column![table_container.boxed()]
@@ -591,9 +591,9 @@ pub fn dataset_table<'a>(state: &'a State) -> impl Widget<Message> + 'a {
         .on_press(Message::ClearSelection)
         .style(|_theme, status| {
             let (bg, border_color, text_color) = match status {
-                button::Status::Hovered => (color!(0xbbf7d0), color!(0x07bc9f), color!(0x064e3b)),
-                button::Status::Pressed => (color!(0x86efac), color!(0x059669), color!(0x064e3b)),
-                _ => (color!(0xd1fae5), color!(0xa7f3d0), color!(0x065f46)),
+                button::Status::Hovered => (color!(0xc2e5dc), color!(0x007b67), color!(0x024037)),
+                button::Status::Pressed => (color!(0x8ac9b9), color!(0x046659), color!(0x024037)),
+                _ => (color!(0xd9efe9), color!(0xa5d8cb), color!(0x035247)),
             };
             button::Style {
                 background: Some(bg.into()),

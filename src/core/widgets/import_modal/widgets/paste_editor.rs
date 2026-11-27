@@ -29,7 +29,7 @@ pub fn paste_editor<'a>(state: &'a State, config: ImportConfig) -> impl Widget<M
             border: Border::default(),
             placeholder: color!(0x7a7c74),
             value: color!(0xfffff8),
-            selection: color!(0x494d3e),
+            selection: color!(0x485236),
         });
 
     let input: Element<'_, Message> = match config.kind {

@@ -23,13 +23,13 @@ pub fn template_card<'a>(
         let (bg, icon_color) = match status {
             button::Status::Hovered => (Some(color!(0xfee2e2).into()), color!(0xef4444)),
             button::Status::Pressed => (Some(color!(0xfecaca).into()), color!(0xdc2626)),
-            _ => (Some(color!(0xffffff, 0.9).into()), color!(0x64748b)),
+            _ => (Some(color!(0xffffff, 0.9).into()), color!(0x5f6b6b)),
         };
 
         button::Style {
             background: bg,
             text_color: icon_color,
-            border: border::rounded(14).color(color!(0xe2e8f0)).width(1.0),
+            border: border::rounded(14).color(color!(0xdfe6e5)).width(1.0),
             shadow: Shadow::default(),
             snap: true,
         }
@@ -56,14 +56,14 @@ pub fn template_card<'a>(
     .height(Length::Fixed(125.0))
     .style(|_theme| {
         container::Style::default()
-            .background(color!(0xf8fafc))
-            .border(border::rounded(8).color(color!(0xe2e8f0)).width(1.0))
+            .background(color!(0xf6f9f8))
+            .border(border::rounded(8).color(color!(0xdfe6e5)).width(1.0))
     });
 
     let title_color = if is_selected {
-        color!(0x07bc9f)
+        color!(0x007b67)
     } else {
-        color!(0x1e293b)
+        color!(0x1b2625)
     };
 
     let title_area: iced::Element<'a, Message> = if is_editing {
@@ -78,15 +78,15 @@ pub fn template_card<'a>(
                 .style(|_theme, _status| {
                     text_input::Style {
                         background: color!(0xffffff).into(),
-                        border: border::rounded(4).color(color!(0x07bc9f)).width(1.0),
-                        placeholder: color!(0x94a3b8),
-                        value: color!(0x0f172a),
-                        selection: color!(0x07bc9f, 0.2),
+                        border: border::rounded(4).color(color!(0x007b67)).width(1.0),
+                        placeholder: color!(0x8fa09f),
+                        value: color!(0x0d1716),
+                        selection: color!(0x007b67, 0.2),
                     }
                 }),
             space().width(Length::Fixed(4.0)),
             button(
-                container(icons::check().size(13).color(color!(0x07bc9f)))
+                container(icons::check().size(13).color(color!(0x007b67)))
                     .center_x(Length::Shrink)
                     .center_y(Length::Shrink)
             )
@@ -94,7 +94,7 @@ pub fn template_card<'a>(
             .on_press(Message::SaveRename)
             .style(|_theme, status| {
                 let bg = match status {
-                    button::Status::Hovered => Some(color!(0xe8f6f3).into()),
+                    button::Status::Hovered => Some(color!(0xe6f2ef).into()),
                     _ => None,
                 };
                 button::Style {
@@ -127,7 +127,7 @@ pub fn template_card<'a>(
         .boxed()
     } else {
         let rename_btn = button(
-            container(icons::pencil().size(12).color(color!(0x94a3b8)))
+            container(icons::pencil().size(12).color(color!(0x8fa09f)))
                 .center_x(Length::Shrink)
                 .center_y(Length::Shrink),
         )
@@ -135,9 +135,9 @@ pub fn template_card<'a>(
         .on_press(Message::StartRename(template.id.clone()))
         .style(|_theme, status| {
             let (bg, icon_color) = match status {
-                button::Status::Hovered => (Some(color!(0xe8f6f3).into()), color!(0x07bc9f)),
-                button::Status::Pressed => (Some(color!(0xdcf2ee).into()), color!(0x059669)),
-                _ => (None, color!(0x94a3b8)),
+                button::Status::Hovered => (Some(color!(0xe6f2ef).into()), color!(0x007b67)),
+                button::Status::Pressed => (Some(color!(0xd5eae4).into()), color!(0x046659)),
+                _ => (None, color!(0x8fa09f)),
             };
             button::Style {
                 background: bg,
@@ -176,11 +176,11 @@ pub fn template_card<'a>(
             if is_selected {
                 container::Style::default()
                     .background(color!(0xffffff))
-                    .border(border::rounded(10).color(color!(0x07bc9f)).width(1.5))
+                    .border(border::rounded(10).color(color!(0x007b67)).width(1.5))
             } else {
                 container::Style::default()
                     .background(color!(0xffffff))
-                    .border(border::rounded(10).color(color!(0xe2e8f0)).width(1.0))
+                    .border(border::rounded(10).color(color!(0xdfe6e5)).width(1.0))
             }
         });
 

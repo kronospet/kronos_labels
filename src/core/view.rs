@@ -94,17 +94,17 @@ fn app(state: &State) -> impl Widget<Message> {
     ])
     .width(Length::Fill)
     .height(Length::Fill)
-    .style(|_theme| container::Style::default().background(color!(0xf4f6f5)))
+    .style(|_theme| container::Style::default().background(color!(0xf2f5f4)))
 }
 
 fn print_status_toast(status: &str) -> impl Widget<Message> + '_ {
     let (bg, border_color, badge_bg, accent, icon, title, body) =
         if let Some(msg) = status.strip_prefix("✓ ") {
             (
-                color!(0xf0fdf9),
-                color!(0xbbf7d0),
-                color!(0xd1fae5),
-                color!(0x059669),
+                color!(0xeef7f5),
+                color!(0xc2e5dc),
+                color!(0xd9efe9),
+                color!(0x046659),
                 icons::circle_check(),
                 "Impressão concluída",
                 msg,
@@ -121,17 +121,17 @@ fn print_status_toast(status: &str) -> impl Widget<Message> + '_ {
             )
         } else {
             (
-                color!(0xf8fafc),
-                color!(0xe2e8f0),
-                color!(0xe2e8f0),
-                color!(0x475569),
+                color!(0xf6f9f8),
+                color!(0xdfe6e5),
+                color!(0xdfe6e5),
+                color!(0x434f4f),
                 icons::printer(),
                 "Imprimindo",
                 status,
             )
         };
 
-    let close_btn = button(icons::x().size(12).color(color!(0x64748b)))
+    let close_btn = button(icons::x().size(12).color(color!(0x5f6b6b)))
         .padding([3, 5])
         .on_press(Message::Controls(
             crate::core::controls::models::Message::ClearPrintStatus,
@@ -162,7 +162,7 @@ fn print_status_toast(status: &str) -> impl Widget<Message> + '_ {
             badge,
             text(title)
                 .size(12)
-                .color(color!(0x0f172a))
+                .color(color!(0x0d1716))
                 .align_x(alignment::Horizontal::Center)
                 .font(iced::Font {
                     weight: font::Weight::Bold,
@@ -170,7 +170,7 @@ fn print_status_toast(status: &str) -> impl Widget<Message> + '_ {
                 }),
             text(body)
                 .size(11)
-                .color(color!(0x475569))
+                .color(color!(0x434f4f))
                 .width(Length::Fill)
                 .align_x(alignment::Horizontal::Center),
         ]

@@ -11,11 +11,11 @@ pub fn render<'a>(_state: &State) -> impl Widget<Message> + 'a {
         .padding([2, 8])
         .style(|_theme| {
             container::Style::default()
-                .background(color!(0xe6f4f1)) // Fundo verde/menta bem claro
-                .color(color!(0x0d8276)) // Cor do texto verde-azulado escuro
+                .background(color!(0xe2f0ec)) // Fundo verde/menta bem claro
+                .color(color!(0x046659)) // Cor do texto verde-azulado escuro
                 .border(
                     border::rounded(10) // Raio do arredondamento (pílula)
-                        .color(color!(0xb6e3db)) // Borda sutil
+                        .color(color!(0xaad4cb)) // Borda sutil
                         .width(1.0),
                 )
         })

@@ -1,13 +1,20 @@
 [package]
-name = "priqi"
-version = "1.0.0"
+name = "kronos_labels"
+version = "2.0.0"
 edition = "2024"
+
+[workspace]
+resolver = "3"
+members = [
+    "load_products",
+    "load_stocks"
+]
 
 [dependencies]
 anyhow = "1.0.104"
 csv = "1.4.0"
 iced = { git = "https://github.com/iced-rs/iced", branch = "master", version = "0.15.0-dev", default-features = false, features = ["tiny-skia", "image-without-codecs", "tokio", "crisp", "web-colors"] }
-image = { version = "0.25.10", default-features = false, features = ["png"] }
+image = { version = "0.25.10", default-features = false, features = ["png", "ico"] }
 labelize = "1.9.0"
 serde = { version = "1.0.229", features = ["derive"] }
 sqlx = { version = "0.9.0", features = ["sqlite", "runtime-tokio", "chrono"] }
@@ -25,7 +32,7 @@ codegen-units = 28
 
 [profile.release]
 lto = "thin"
-codegen-units = 1
+codegen-units = 28
 strip = "symbols"
 panic = "abort"
 

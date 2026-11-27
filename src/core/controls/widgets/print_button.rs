@@ -38,10 +38,10 @@ pub fn print_button(state: &State) -> impl Widget<Message> {
     .on_press_maybe(on_press)
     .style(|_theme, status| {
         let background = match status {
-            button::Status::Disabled => color!(0x94a3b8),
-            button::Status::Hovered => color!(0x06967f),
-            button::Status::Pressed => color!(0x057a67),
-            _ => color!(0x07bc9f),
+            button::Status::Disabled => color!(0x8fa09f),
+            button::Status::Hovered => color!(0x046659),
+            button::Status::Pressed => color!(0x035247),
+            _ => color!(0x007b67),
         };
 
         button::Style {

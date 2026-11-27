@@ -1,6 +1,6 @@
-# Priqi
+# KronosPet — Impressão de Etiquetas
 
-**Priqi** is a native desktop application for designing, previewing, data-binding, and printing **ZPL (Zebra Programming Language)** thermal labels. Built with **Rust** and **Iced (`0.15.0-dev`)**, it combines a syntax-highlighted ZPL editor, live rasterized previews, a spreadsheet-like dataset manager for variable data printing, direct Windows RAW print spooling, and a pure-Rust multi-page PDF exporter.
+**KronosPet** is a native desktop application for designing, previewing, data-binding, and printing **ZPL (Zebra Programming Language)** thermal labels. Built with **Rust** and **Iced (`0.15.0-dev`)**, it combines a syntax-highlighted ZPL editor, live rasterized previews, a spreadsheet-like dataset manager for variable data printing, direct Windows RAW print spooling, and a pure-Rust multi-page PDF exporter.
 
 ---
 
@@ -55,8 +55,8 @@ priqi_iced/
 ├── docs/iced/                  # Read-only offline snapshot of iced 0.15.0-dev API docs
 ├── ocurrences/                 # Engineering incident & remediation logs
 ├── resources/
-│   ├── branding.png            # Navbar branding asset
-│   ├── icon.ico / icon.png     # Application window icons
+│   ├── logo.png                # Navbar branding asset (KronosPet logo)
+│   ├── logo.ico                # Application window icon
 │   └── lucide/                 # Embedded Lucide icon font (lucide.ttf & CSS mapping)
 ├── scripts/
 │   └── gen-icons.ps1           # PowerShell generator for src/core/icons.rs
@@ -105,7 +105,7 @@ When a dataset is loaded:
 
 ## Database Schema (`priqi.db`)
 
-Priqi automatically creates and migrates `priqi.db` in the working directory on startup:
+KronosPet automatically creates and migrates `priqi.db` in the working directory on startup:
 
 - **`templates`**:
   - `id` (`TEXT PRIMARY KEY`)

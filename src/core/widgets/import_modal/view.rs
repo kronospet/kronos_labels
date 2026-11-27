@@ -16,10 +16,10 @@ pub fn view<'a>(state: &'a State, config: ImportConfig) -> impl Widget<Message> 
             weight: font::Weight::Bold,
             ..Default::default()
         })
-        .color(color!(0x0f172a));
+        .color(color!(0x0d1716));
 
     let close_btn = button(
-        container(crate::core::icons::x().size(18).color(color!(0x64748b)))
+        container(crate::core::icons::x().size(18).color(color!(0x5f6b6b)))
             .center_x(Length::Shrink)
             .center_y(Length::Shrink),
     )
@@ -27,13 +27,13 @@ pub fn view<'a>(state: &'a State, config: ImportConfig) -> impl Widget<Message> 
     .on_press_maybe((!state.is_importing).then_some(Message::Close))
     .style(|_theme, status| {
         let bg = match status {
-            button::Status::Hovered => Some(color!(0xe2e8f0).into()),
-            button::Status::Pressed => Some(color!(0xcbd5e1).into()),
+            button::Status::Hovered => Some(color!(0xdfe6e5).into()),
+            button::Status::Pressed => Some(color!(0xc5d0cf).into()),
             _ => None,
         };
         button::Style {
             background: bg,
-            text_color: color!(0x64748b),
+            text_color: color!(0x5f6b6b),
             border: border::rounded(8),
             ..Default::default()
         }
@@ -59,7 +59,7 @@ pub fn view<'a>(state: &'a State, config: ImportConfig) -> impl Widget<Message> 
                 true,
             ),
             container(space().width(Length::Fixed(1.0)).height(Length::Fixed(18.0)))
-                .style(|_theme| container::Style::default().background(color!(0xcbd5e1))),
+                .style(|_theme| container::Style::default().background(color!(0xc5d0cf))),
             tab_button(
                 "Importar arquivo",
                 ImportTab::File,
@@ -72,7 +72,7 @@ pub fn view<'a>(state: &'a State, config: ImportConfig) -> impl Widget<Message> 
     .padding(3)
     .style(|_theme| {
         container::Style::default()
-            .background(color!(0xe2e8f0))
+            .background(color!(0xdfe6e5))
             .border(border::rounded(20))
     });
 
@@ -109,9 +109,9 @@ pub fn view<'a>(state: &'a State, config: ImportConfig) -> impl Widget<Message> 
     .on_press_maybe((!state.is_importing).then_some(Message::ImportPressed))
     .style(|_theme, status| {
         let background = match status {
-            button::Status::Hovered => color!(0x06967f),
-            button::Status::Pressed => color!(0x057a67),
-            _ => color!(0x07bc9f),
+            button::Status::Hovered => color!(0x046659),
+            button::Status::Pressed => color!(0x035247),
+            _ => color!(0x007b67),
         };
 
         button::Style {
@@ -173,8 +173,8 @@ pub fn view<'a>(state: &'a State, config: ImportConfig) -> impl Widget<Message> 
     .padding(24)
     .style(|_theme| {
         container::Style::default()
-            .background(color!(0xf8fafc))
-            .border(border::rounded(16).color(color!(0xcbd5e1)).width(1.5))
+            .background(color!(0xf6f9f8))
+            .border(border::rounded(16).color(color!(0xc5d0cf)).width(1.5))
     });
 
     let backdrop = mouse_area(

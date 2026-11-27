@@ -41,15 +41,15 @@ fn tab_button<'a>(
     is_active: bool,
 ) -> impl Widget<Message> + 'a {
     let text_color = if is_active {
-        color!(0x0d7363)
+        color!(0x035247)
     } else {
-        color!(0x526071)
+        color!(0x525e5e)
     };
 
     let icon_color = if is_active {
-        color!(0x12947f)
+        color!(0x007b67)
     } else {
-        color!(0x64748b)
+        color!(0x5f6b6b)
     };
 
     let font_weight = if is_active {
@@ -77,21 +77,21 @@ fn tab_button<'a>(
     .style(move |_theme, status| {
         if is_active {
             let bg = match status {
-                button::Status::Hovered => color!(0xdcf2ee),
-                button::Status::Pressed => color!(0xccebe5),
-                _ => color!(0xe8f6f3),
+                button::Status::Hovered => color!(0xd5eae4),
+                button::Status::Pressed => color!(0xc4e2da),
+                _ => color!(0xe6f2ef),
             };
             button::Style {
                 background: Some(Background::Color(bg)),
                 text_color,
-                border: border::rounded(8).color(color!(0x8fd6c8)).width(1.0),
+                border: border::rounded(8).color(color!(0x82bfb3)).width(1.0),
                 shadow: Shadow::default(),
                 snap: true,
             }
         } else {
             let bg = match status {
-                button::Status::Hovered => Some(Background::Color(color!(0xf1f5f9))),
-                button::Status::Pressed => Some(Background::Color(color!(0xe2e8f0))),
+                button::Status::Hovered => Some(Background::Color(color!(0xeef3f2))),
+                button::Status::Pressed => Some(Background::Color(color!(0xdfe6e5))),
                 _ => None,
             };
             button::Style {

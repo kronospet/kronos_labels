@@ -108,11 +108,12 @@ pub fn main() -> iced::Result {
     tracing_subscriber::fmt()
         .with_env_filter(
             tracing_subscriber::EnvFilter::try_from_default_env()
-                .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("priqi=info,warn")),
+                .unwrap_or_else(|_| tracing_subscriber::EnvFilter::new("kronos_labels=info,warn")),
         )
         .init();
 
-    let icon = image::load_from_memory(include_bytes!("../resources/icon.png"))
+    let icon = image::load_from_memory(include_bytes!("../resources/logo.ico"))
+        .or_else(|_| image::load_from_memory(include_bytes!("../resources/logo.png")))
         .ok()
         .and_then(|img| {
             let rgba = img.into_rgba8();
@@ -135,6 +136,6 @@ pub fn main() -> iced::Result {
         })
         .fonts([core::icons::FONT_BYTES])
         .centered()
-        .title("Priqi — Impressão de Etiquetas")
+        .title("KronosPet — Impressão de Etiquetas")
         .run()
 }

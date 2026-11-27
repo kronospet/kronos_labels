@@ -111,7 +111,7 @@ pub fn zpl_highlight(token: ZplToken, _theme: &Theme) -> highlighter::Style {
             style: None,
         },
         ZplToken::Bracket => highlighter::Style {
-            color: Some(color!(0x62e1e4)),
+            color: Some(color!(0x5eead4)),
             style: None,
         },
     }

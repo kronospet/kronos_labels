@@ -9,14 +9,14 @@ pub fn datasets_dropdown<'a>(state: &'a State) -> impl Widget<Message> + 'a {
     let has_options = !state.options.is_empty();
 
     let (label, label_color) = match &state.dataset {
-        Some(d) => (d.name.as_str(), color!(0x1e293b)),
-        None => ("Selecione um dataset...", color!(0x94a3b8)),
+        Some(d) => (d.name.as_str(), color!(0x1b2625)),
+        None => ("Selecione um dataset...", color!(0x8fa09f)),
     };
 
     let chevron = if is_open {
-        chevron_up().size(14).color(color!(0x07bc9f))
+        chevron_up().size(14).color(color!(0x007b67))
     } else {
-        chevron_down().size(14).color(color!(0x07bc9f))
+        chevron_down().size(14).color(color!(0x007b67))
     };
 
     button(
@@ -37,13 +37,13 @@ pub fn datasets_dropdown<'a>(state: &'a State) -> impl Widget<Message> + 'a {
     .on_press_maybe(has_options.then_some(Message::ToggleDatasetDropdown))
     .style(move |_theme, status| {
         let border_color = if is_open || matches!(status, button::Status::Hovered) {
-            color!(0x07bc9f)
+            color!(0x007b67)
         } else {
-            color!(0xe2e8f0)
+            color!(0xdfe6e5)
         };
         button::Style {
             background: Some(color!(0xffffff).into()),
-            text_color: color!(0x1e293b),
+            text_color: color!(0x1b2625),
             border: border::rounded(8).color(border_color).width(1.0),
             shadow: Shadow::default(),
             snap: true,
@@ -75,15 +75,15 @@ pub fn datasets_dropdown_menu<'a>(state: &'a State) -> impl Widget<Message> + 'a
     .style(|_theme| {
         container::Style::default()
             .background(color!(0xffffff))
-            .border(border::rounded(8).color(color!(0xcbd5e1)).width(1.0))
+            .border(border::rounded(8).color(color!(0xc5d0cf)).width(1.0))
     })
 }
 
 fn dropdown_row<'a>(opt: &'a DatasetOption, is_active: bool) -> iced::Element<'a, Message> {
     let text_color = if is_active {
-        color!(0x065f46)
+        color!(0x035247)
     } else {
-        color!(0x1e293b)
+        color!(0x1b2625)
     };
 
     let name_btn = button(
@@ -98,9 +98,9 @@ fn dropdown_row<'a>(opt: &'a DatasetOption, is_active: bool) -> iced::Element<'a
     .on_press(Message::DatasetSelected(opt.clone()))
     .style(move |_theme, status| {
         let bg = if is_active {
-            Some(color!(0xe8f6f3).into())
+            Some(color!(0xe6f2ef).into())
         } else if matches!(status, button::Status::Hovered) {
-            Some(color!(0xf1f5f9).into())
+            Some(color!(0xeef3f2).into())
         } else {
             None
         };
@@ -123,9 +123,9 @@ fn dropdown_row<'a>(opt: &'a DatasetOption, is_active: bool) -> iced::Element<'a
     .on_press(Message::StartRenameDataset(opt.id.clone()))
     .style(|_theme, status| {
         let (bg, icon_color) = match status {
-            button::Status::Hovered => (Some(color!(0xd1fae5).into()), color!(0x07bc9f)),
-            button::Status::Pressed => (Some(color!(0xa7f3d0).into()), color!(0x065f46)),
-            _ => (None, color!(0x64748b)),
+            button::Status::Hovered => (Some(color!(0xd9efe9).into()), color!(0x007b67)),
+            button::Status::Pressed => (Some(color!(0xa5d8cb).into()), color!(0x035247)),
+            _ => (None, color!(0x5f6b6b)),
         };
         button::Style {
             background: bg,
@@ -148,7 +148,7 @@ fn dropdown_row<'a>(opt: &'a DatasetOption, is_active: bool) -> iced::Element<'a
         let (bg, icon_color) = match status {
             button::Status::Hovered => (Some(color!(0xfee2e2).into()), color!(0xdc2626)),
             button::Status::Pressed => (Some(color!(0xfecaca).into()), color!(0xdc2626)),
-            _ => (None, color!(0x64748b)),
+            _ => (None, color!(0x5f6b6b)),
         };
         button::Style {
             background: bg,
@@ -168,7 +168,7 @@ fn dropdown_row<'a>(opt: &'a DatasetOption, is_active: bool) -> iced::Element<'a
     .style(move |_theme: &iced::Theme| {
         if is_active {
             container::Style::default()
-                .background(color!(0xe8f6f3))
+                .background(color!(0xe6f2ef))
                 .border(border::rounded(6))
         } else {
             container::Style::default()

@@ -11,20 +11,20 @@ pub fn toggle_button(state: &State) -> impl Widget<Message> {
         icons::chevron_down()
     };
 
-    let btn = button(container(icon.size(16).color(color!(0x07bc9f))).center_x(Length::Fill))
+    let btn = button(container(icon.size(16).color(color!(0x007b67))).center_x(Length::Fill))
         .width(Length::Fixed(45.0))
         .padding([4, 10])
         .on_press(Message::ToggleCollapse)
         .style(|_theme, status| {
             let background = match status {
-                button::Status::Hovered => color!(0xf1f5f9),
-                button::Status::Pressed => color!(0xe2e8f0),
+                button::Status::Hovered => color!(0xeef3f2),
+                button::Status::Pressed => color!(0xdfe6e5),
                 _ => color!(0xfefefe),
             };
 
             button::Style {
                 background: Some(background.into()),
-                text_color: color!(0x07bc9f),
+                text_color: color!(0x007b67),
                 border: border::rounded(border::top(6.5)),
                 shadow: Shadow::default(),
                 snap: true,
@@ -40,7 +40,7 @@ pub fn toggle_button(state: &State) -> impl Widget<Message> {
         })
         .style(|_theme| {
             container::Style::default()
-                .background(color!(0xd8dfdd))
+                .background(color!(0xd2dcd9))
                 .border(border::rounded(border::top(8)))
         })
 }

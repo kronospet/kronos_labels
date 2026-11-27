@@ -5,7 +5,7 @@ pub mod import_modal;
 
 /// Scrollbar style for light surfaces (muted slate resting, teal hover/drag).
 pub fn light_scrollbar_style(theme: &Theme, status: scrollable::Status) -> scrollable::Style {
-    scrollbar_style(theme, status, color!(0xf1f5f9), color!(0xcbd5e1))
+    scrollbar_style(theme, status, color!(0xeef3f2), color!(0xc5d0cf))
 }
 
 /// Scrollbar style for dark surfaces (deep olive resting, teal hover/drag).
@@ -32,8 +32,8 @@ fn scrollbar_style(
     };
 
     let resting = make_rail(resting_scroller);
-    let hovered = make_rail(color!(0x07bc9f));
-    let dragged = make_rail(color!(0x06967f));
+    let hovered = make_rail(color!(0x007b67));
+    let dragged = make_rail(color!(0x046659));
 
     let (vertical_rail, horizontal_rail) = match status {
         scrollable::Status::Active { .. } => (resting, resting),

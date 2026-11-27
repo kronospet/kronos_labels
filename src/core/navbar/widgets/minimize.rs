@@ -19,9 +19,9 @@ pub fn render<'a>(_state: &State) -> impl Widget<Message> + 'a {
     .padding(0)
     .style(|_theme, status| {
         let (bg, border_col, icon_col) = match status {
-            button::Status::Hovered => (color!(0xe8f6f3), color!(0xb6e3db), color!(0x07bc9f)),
-            button::Status::Pressed => (color!(0xdcf2ee), color!(0xb6e3db), color!(0x07bc9f)),
-            _ => (color!(0xf8fafc), color!(0xe2e8f0), color!(0x475569)),
+            button::Status::Hovered => (color!(0xe6f2ef), color!(0xaad4cb), color!(0x007b67)),
+            button::Status::Pressed => (color!(0xd5eae4), color!(0xaad4cb), color!(0x007b67)),
+            _ => (color!(0xf6f9f8), color!(0xdfe6e5), color!(0x434f4f)),
         };
 
         button::Style {

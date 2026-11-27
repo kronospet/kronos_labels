@@ -118,11 +118,11 @@ fn is_csv_number(s: &str) -> bool {
 pub fn csv_highlight(token: CsvToken, _theme: &Theme) -> highlighter::Style {
     match token {
         CsvToken::Delimiter => highlighter::Style {
-            color: Some(color!(0x07bc9f)),
+            color: Some(color!(0x20b89d)),
             style: None,
         },
         CsvToken::Quoted => highlighter::Style {
-            color: Some(color!(0x62e1e4)),
+            color: Some(color!(0x5eead4)),
             style: None,
         },
         CsvToken::Number => highlighter::Style {

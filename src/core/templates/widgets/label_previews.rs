@@ -19,13 +19,13 @@ pub fn render_preview<'a>(template: &'a Template) -> Element<'a, Message> {
         .style(|_theme| {
             container::Style::default()
                 .background(color!(0xffffff))
-                .border(border::rounded(6).color(color!(0xcbd5e1)).width(1.0))
+                .border(border::rounded(6).color(color!(0xc5d0cf)).width(1.0))
         })
         .boxed()
     } else {
         container(
             column![
-                icons::qr_code().size(22).color(color!(0x94a3b8)),
+                icons::qr_code().size(22).color(color!(0x8fa09f)),
                 space().height(Length::Fixed(6.0)),
                 text("Sem prévia ZPL")
                     .size(10)
@@ -33,7 +33,7 @@ pub fn render_preview<'a>(template: &'a Template) -> Element<'a, Message> {
                         weight: font::Weight::Medium,
                         ..Default::default()
                     })
-                    .color(color!(0x94a3b8)),
+                    .color(color!(0x8fa09f)),
             ]
             .align_x(iced::alignment::Horizontal::Center),
         )
@@ -44,7 +44,7 @@ pub fn render_preview<'a>(template: &'a Template) -> Element<'a, Message> {
         .style(|_theme| {
             container::Style::default()
                 .background(color!(0xffffff))
-                .border(border::rounded(6).color(color!(0xe2e8f0)).width(1.0))
+                .border(border::rounded(6).color(color!(0xdfe6e5)).width(1.0))
         })
         .boxed()
     }

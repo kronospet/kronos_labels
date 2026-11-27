@@ -22,24 +22,24 @@ pub fn printers_dropdown(state: &State) -> impl Widget<Message> {
     .style(|theme, status| {
         let mut style = pick_list::default(theme, status);
         style.background = match status {
-            pick_list::Status::Hovered => color!(0xf8fafc).into(),
+            pick_list::Status::Hovered => color!(0xf6f9f8).into(),
             _ => color!(0xffffff).into(),
         };
         let border_color = match status {
-            pick_list::Status::Hovered | pick_list::Status::Opened { .. } => color!(0x07bc9f),
-            _ => color!(0xe2e8f0),
+            pick_list::Status::Hovered | pick_list::Status::Opened { .. } => color!(0x007b67),
+            _ => color!(0xdfe6e5),
         };
         style.border = border::rounded(8).color(border_color).width(1.0);
-        style.text_color = color!(0x1e293b);
-        style.handle_color = color!(0x07bc9f);
+        style.text_color = color!(0x1b2625);
+        style.handle_color = color!(0x007b67);
         style
     })
     .menu_style(|theme| {
         let mut style = menu::default(theme);
         style.background = color!(0xffffff).into();
-        style.border = border::rounded(8).color(color!(0xcbd5e1)).width(1.0);
-        style.text_color = color!(0x1e293b);
-        style.selected_background = color!(0x07bc9f).into();
+        style.border = border::rounded(8).color(color!(0xc5d0cf)).width(1.0);
+        style.text_color = color!(0x1b2625);
+        style.selected_background = color!(0x007b67).into();
         style.selected_text_color = color!(0xffffff);
         style
     });
@@ -48,9 +48,9 @@ pub fn printers_dropdown(state: &State) -> impl Widget<Message> {
         printers_dropdown,
         space().height(Length::Fixed(6.0)),
         row![
-            icons::printer().size(20).color(color!(0x07bc9f)),
+            icons::printer().size(20).color(color!(0x007b67)),
             space().width(Length::Fixed(6.0)),
-            text("IMPRESSORA").size(13).color(color!(0x64748b)),
+            text("IMPRESSORA").size(13).color(color!(0x5f6b6b)),
         ]
         .align_y(alignment::Vertical::Center),
     ]

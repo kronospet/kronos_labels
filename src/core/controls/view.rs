@@ -32,7 +32,7 @@ fn controls(state: &State) -> impl Widget<Message> {
             .style(|_theme| {
                 container::Style::default()
                     .background(color!(0xfefefe))
-                    .border(border::rounded(10).color(color!(0xd8dfdd)).width(1.0))
+                    .border(border::rounded(10).color(color!(0xd2dcd9)).width(1.0))
             });
 
         content = content.push(opaque(card).boxed());

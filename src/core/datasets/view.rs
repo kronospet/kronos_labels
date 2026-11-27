@@ -23,14 +23,14 @@ fn datasets<'a>(state: &'a State) -> impl Widget<Message> + 'a {
                 .width(Length::Fill)
                 .style(|_theme, _status| text_input::Style {
                     background: color!(0xffffff).into(),
-                    border: border::rounded(8).color(color!(0x07bc9f)).width(1.5),
-                    placeholder: color!(0x94a3b8),
-                    value: color!(0x0f172a),
-                    selection: color!(0x07bc9f, 0.2),
+                    border: border::rounded(8).color(color!(0x007b67)).width(1.5),
+                    placeholder: color!(0x8fa09f),
+                    value: color!(0x0d1716),
+                    selection: color!(0x007b67, 0.2),
                 }),
             space().width(Length::Fixed(4.0)),
             button(
-                container(check().size(14).color(color!(0x07bc9f)))
+                container(check().size(14).color(color!(0x007b67)))
                     .center_x(Length::Shrink)
                     .center_y(Length::Shrink),
             )
@@ -38,7 +38,7 @@ fn datasets<'a>(state: &'a State) -> impl Widget<Message> + 'a {
             .on_press(Message::SaveDatasetRename)
             .style(|_theme, status| {
                 let bg = match status {
-                    button::Status::Hovered => Some(color!(0xe8f6f3).into()),
+                    button::Status::Hovered => Some(color!(0xe6f2ef).into()),
                     _ => None,
                 };
                 button::Style {
@@ -100,9 +100,9 @@ fn datasets<'a>(state: &'a State) -> impl Widget<Message> + 'a {
     container(
         column![
             row![
-                database().size(24).color(color!(0x07bc9f)),
+                database().size(24).color(color!(0x007b67)),
                 space().width(Length::Fixed(5.0)),
-                text("DATASETS").size(14).color(color!(0x64748b)),
+                text("DATASETS").size(14).color(color!(0x5f6b6b)),
                 space().width(Length::Fixed(10.0)),
                 selector_area,
                 space().width(Length::Fixed(6.0)),
@@ -112,7 +112,7 @@ fn datasets<'a>(state: &'a State) -> impl Widget<Message> + 'a {
             ]
             .align_y(alignment::Vertical::Center),
             rule::horizontal(1).style(|_theme| rule::Style {
-                color: color!(0xeaeaea),
+                color: color!(0xe3e8e7),
                 radius: 0.0.into(),
                 fill_mode: rule::FillMode::Full,
                 snap: true,
@@ -129,13 +129,13 @@ fn datasets<'a>(state: &'a State) -> impl Widget<Message> + 'a {
     .style(|_theme| {
         container::Style::default()
             .background(color!(0xfefefe))
-            .border(border::rounded(10).color(color!(0xd8dfdd)).width(1.0))
+            .border(border::rounded(10).color(color!(0xd2dcd9)).width(1.0))
     })
 }
 
 fn add_button<'a>() -> impl Widget<Message> + 'a {
     button(
-        container(plus().size(18).color(color!(0x07bc9f)))
+        container(plus().size(18).color(color!(0x007b67)))
             .center_x(Length::Shrink)
             .center_y(Length::Shrink),
     )
@@ -143,14 +143,14 @@ fn add_button<'a>() -> impl Widget<Message> + 'a {
     .on_press(Message::AddDataset)
     .style(|_theme, status| {
         let background = match status {
-            button::Status::Hovered => Some(color!(0xe8f6f3).into()),
-            button::Status::Pressed => Some(color!(0xdcf2ee).into()),
+            button::Status::Hovered => Some(color!(0xe6f2ef).into()),
+            button::Status::Pressed => Some(color!(0xd5eae4).into()),
             _ => None,
         };
 
         button::Style {
             background,
-            text_color: color!(0x07bc9f),
+            text_color: color!(0x007b67),
             border: border::rounded(6),
             shadow: Shadow::default(),
             snap: true,
